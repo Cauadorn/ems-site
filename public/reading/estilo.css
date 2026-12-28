@@ -1,0 +1,87 @@
+@font-face{font-family:"Instrument Serif";src:url(fonts/InstrumentSerif-Regular.woff2);font-display:swap}
+@font-face{font-family:"Instrument Serif";src:url(fonts/InstrumentSerif-Italic.woff2);font-style:italic;font-display:swap}
+@font-face{font-family:Poppins;src:url(fonts/Poppins-Regular.woff2);font-weight:400;font-display:swap}
+@font-face{font-family:Poppins;src:url(fonts/Poppins-Medium.woff2);font-weight:500;font-display:swap}
+@font-face{font-family:Poppins;src:url(fonts/Poppins-SemiBold.woff2);font-weight:600;font-display:swap}
+
+:root{
+  color-scheme:light;
+  --marfim:#fffbde;--marfim-2:#f4edcb;--tinta:#2a1433;--ameixa:#3d1c46;--violeta:#6225d8;
+  --lavanda:#c0a5c4;--lavanda-2:#e4d6e6;--pink:#dd34a8;--manteiga:#f2cf7a;
+  --grao:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .16 0 0 0 0 .08 0 0 0 0 .2 0 0 0 .55 -.18'/%3E%3C/filter%3E%3Crect width='220' height='220' filter='url(%23g)'/%3E%3C/svg%3E");
+}
+*{box-sizing:border-box;margin:0}
+body{background:var(--ameixa);color:var(--tinta);font:400 16px/1.45 Poppins,system-ui,sans-serif;-webkit-text-size-adjust:100%}
+main{position:relative;max-width:480px;margin:auto;overflow:hidden;background:var(--marfim)}
+main::after{content:"";position:absolute;inset:0;background:var(--grao);opacity:.28;pointer-events:none}
+img{display:block;height:auto}
+svg{width:24px;height:24px;flex:none}
+a{color:inherit;text-decoration:none;-webkit-tap-highlight-color:transparent}
+:focus-visible{outline:3px solid var(--pink);outline-offset:3px}
+h1,h2,footer p{font-family:"Instrument Serif",Georgia,serif;font-weight:400;letter-spacing:-.02em;line-height:.9}
+h2{font-size:46px}
+h2 em{display:block}
+
+/* capa */
+.capa{position:relative;padding:26px 24px 44px;text-align:center}
+.furo{position:absolute;top:16px;width:11px;height:11px;border-radius:50%;background:var(--violeta)}
+.furo:nth-of-type(1){left:16px}.furo:nth-of-type(2){right:16px}
+.arco{display:block;width:210px;height:40px;margin:0 auto -4px;overflow:visible}
+.arco text{font:500 13px Poppins,sans-serif;letter-spacing:.09em;fill:var(--tinta)}
+h1{font-size:clamp(84px,25vw,112px);line-height:.74}
+h1 em{display:block;position:relative;color:var(--violeta);font-size:1.02em;margin:-.05em 0 0 .42em}
+.emi{position:relative;z-index:1;width:min(62%,270px);margin:2px auto -4px}
+
+/* lombadas: os links são os livros de baixo da pilha */
+.pilha{display:grid;justify-items:center;gap:3px}
+.lombada{position:relative;display:grid;place-items:center;width:100%;min-height:56px;padding:8px 44px;border-radius:5px;font-weight:500;font-size:17px;
+  box-shadow:inset 0 9px 9px -8px rgba(255,251,222,.55),inset 0 -10px 10px -8px rgba(42,20,51,.38);transition:transform .18s}
+.lombada::before,.lombada::after{content:"";position:absolute;top:0;bottom:0;width:9px;border:solid currentColor;border-width:0 2px;opacity:.5}
+.lombada::before{left:24px}.lombada::after{right:24px}
+.lombada:nth-child(1){width:93%;left:-1%}.lombada:nth-child(2){width:97%;left:1.5%}
+.lombada:nth-child(3){width:95%;left:-.8%}
+.lombada:hover{transform:translateX(7px)}
+.manteiga{background:var(--manteiga)}.lavanda{background:var(--lavanda)}.violeta{background:var(--violeta);color:var(--marfim)}.ameixa{background:var(--ameixa);color:var(--marfim)}
+
+/* wishlist */
+.presente{display:grid;grid-template-columns:1fr 46%;align-items:center;gap:6px;padding:40px 14px 40px 24px;background:var(--violeta);color:var(--marfim)}
+.presente em{color:var(--manteiga)}
+.presente p{margin:16px 0 20px;font-size:15px}
+.presente img{width:100%}
+.botao{display:inline-grid;place-items:center;min-height:48px;padding:8px 20px;background:var(--marfim);color:var(--tinta);font-weight:500;font-size:15px;transition:background .18s}
+.botao:hover{background:var(--manteiga)}
+
+/* renda */
+.renda{display:grid;gap:14px;padding:44px 34px;background:url(img/renda.svg) 50% 20px/215px;border-top:9px solid var(--marfim)}
+.renda h2{justify-self:center;margin-bottom:4px;padding:10px 20px 14px;background:var(--tinta);color:var(--marfim);font-size:34px}
+.renda h2 em{display:inline;color:var(--manteiga)}
+.cartao{display:flex;align-items:center;gap:14px;min-height:72px;padding:12px 18px;background:var(--marfim);border:1.5px solid var(--tinta);font-size:13.5px;transition:background .18s}
+.cartao span{flex:1}.cartao b{display:block;font-weight:600;font-size:16px}
+.cartao:hover{background:var(--manteiga)}
+
+/* recado */
+.recado{position:relative;padding:44px 24px 40px 128px}
+.fita{position:absolute;top:0;left:26px;width:78px;padding:26px 0 36px;background:var(--pink);color:var(--marfim);font:italic 26px/.95 "Instrument Serif",serif;text-align:center;clip-path:polygon(0 0,100% 0,100% 100%,50% calc(100% - 16px),0 100%)}
+.recado em{color:var(--violeta)}
+.recado div p{margin-top:14px;font-size:15px}
+.recado .endereco{margin-top:4px;font-weight:600;font-size:14px;user-select:all}
+.lado{display:grid;width:calc(100% + 24px);margin-top:20px;background:var(--violeta);color:var(--marfim)}
+.lado:hover{background:var(--ameixa)}
+
+/* rodapé */
+footer{padding:38px 24px 34px;background:var(--tinta);color:var(--marfim);text-align:center}
+footer p{font-size:34px}footer em{color:var(--manteiga)}
+footer nav{display:flex;justify-content:center;gap:16px;margin:22px 0 28px}
+footer a{display:grid;place-items:center;width:50px;height:50px;border-radius:50%;background:var(--marfim);color:var(--tinta);transition:background .18s}
+footer a:hover{background:var(--manteiga)}
+footer img{width:54px;margin:auto}
+
+/* link ainda sem endereço */
+.breve{cursor:default}
+.lombada.breve span::after{content:" (em breve)";font-weight:400;font-size:14px}
+.botao.breve{font-size:0}.botao.breve::after{content:"em breve";font-size:15px}
+footer .breve{display:none}
+
+@media(min-width:760px){body{padding:40px 0}}
+@media(max-width:350px){h2{font-size:40px}.recado{padding-left:112px}.fita{left:18px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
